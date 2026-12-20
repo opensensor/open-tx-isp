@@ -3,6 +3,9 @@
 This directory is the T23 bring-up workspace for matching the OEM
 `tx-isp-t23.ko` behavior on Linux 3.10.14 targets.
 
+See the [direct fast-boot recovery](direct/README.md) for the separate
+RISC-V handoff and frame-channel tests against `libtxisp-t23-direct.hex`.
+
 ## Sensor-generic contract
 
 The T23 ISP module contains SoC and ISP-block behavior, not sensor tuning.
