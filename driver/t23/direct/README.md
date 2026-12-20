@@ -1,7 +1,9 @@
 # T23 direct fast boot
 
-This directory recovers two parts of the direct firmware startup path as
-standalone C. The normal T23 module does not link these helpers. The archive
+The [complete generated C seed](recovered/tx_isp_t23_direct.recovered.c)
+covers all 1,299 entries from the direct firmware run. It fails compilation.
+The separate [fast_boot.c](fast_boot.c) contains reviewed implementations
+of two parts of the startup path. Neither file is in the T23 module build. The archive
 contains relocatable objects and needs platform code to become a driver.
 
 ## RISC-V handoff
@@ -73,6 +75,17 @@ The match-source run on the combined relocatable object
 `c14db82740485c57d9508aa031b6286db952b77f5a1497b142764558a9b623c3`
 produced 1,299 candidates. Of these, 1,134 compiled individually and 112
 matched normalized disassembly. The combined seed had 1,298 bodies and
-one fallback (`tisp_ae_deinit`) and failed compilation. The routines
-above were reviewed against the firmware instructions. The generated
-seed and vendor objects are excluded.
+one fallback (`tisp_ae_deinit`) and failed compilation. The [individual candidate](recovered/tisp_ae_deinit.candidate.c)
+for that fallback failed compilation and is preserved separately.
+
+The [function index](recovered/functions.csv) lists the seed marker line,
+candidate origin or fallback, and individual match result. Use the function
+ID to distinguish duplicate symbol names. The results describe the original
+per-function tests, before whole-driver assembly. The seed retains its
+generated declarations, data, module hooks and unresolved code. Changes are
+limited to trimming trailing whitespace and adding 98 missing function ID
+comments to wrappers. The original seed SHA-256 was
+`34fc0bc9568b6cd40556a1f63b4d89b2ac96944f05b48097ec498a2817ace31d`.
+
+Treat the seed as recovery material. The emulator tests the reviewed
+helpers only. Vendor objects are excluded.
